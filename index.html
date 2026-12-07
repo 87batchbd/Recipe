@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kroy.com | কেনাবেচার সহজ ঠিকানা</title>
+<style>
+:root{--green:#087f5b;--dark:#17352d;--muted:#687871;--line:#e4ece8;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif;color:#1d2924;background:var(--bg)}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.top{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-size:24px;font-weight:850;color:var(--green);letter-spacing:-.5px}.logo span{color:#263c33}
+.actions{display:flex;gap:9px;align-items:center}
+button,.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.primary{background:var(--green);color:white}.outline{background:white;border:1px solid var(--line);color:var(--dark)}
+.hero{background:linear-gradient(120deg,#e0f4e9,#f3faf5);padding:35px 0 30px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px;color:#153b2e}.sub{color:#52675d;margin:0 0 20px}
+.search{display:flex;background:white;border:1px solid #dce8e1;border-radius:12px;padding:6px;max-width:760px;box-shadow:0 5px 18px #174c3210}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:10px;font-size:15px}
+.search button{min-width:100px}
+main{padding:25px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 15px}
+h2{font-size:21px;margin:0;color:#213c30}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px}
+.cat{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font-size:14px;font-weight:650}
+.cat:hover,.cat.active{border-color:var(--green);background:#eff9f3}.cat .emoji{display:block;font-size:25px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.photo{height:155px;background:#edf2ef;display:flex;align-items:center;justify-content:center;color:#83938b;font-size:42px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px}.price{font-weight:800;color:var(--green);font-size:18px;margin:6px 0}
+.name{font-weight:650;min-height:44px;line-height:1.45}.meta{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}
+.empty{background:white;border:1px dashed #cbd9d1;border-radius:12px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{background:#17352d;color:#d8e7df;padding:24px 0;font-size:13px}
+dialog{border:0;border-radius:15px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 80px #0004}
+dialog::backdrop{background:#10251dcc}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:18px 20px;max-height:75vh;overflow:auto}.close{background:#eef3f0;padding:7px 11px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8e3dc;border-radius:8px;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.wrap{padding:0 12px}.top{height:62px}.logo{font-size:20px}.actions .outline{display:none}.hero{padding:27px 0}.search button{min-width:auto;padding:10px}.grid{gap:9px}.photo{height:125px}.info{padding:9px}.name{font-size:14px}.price{font-size:16px}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo">Kroy<span>.com</span></div>
+  <div class="actions"><button class="outline" onclick="alert('লগইন সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।')">লগইন</button><button class="primary" onclick="openAd()">＋ বিজ্ঞাপন দিন</button></div>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>কেনাবেচা হোক আরও সহজ</h1>
+  <p class="sub">বাংলাদেশজুড়ে পণ্য ও সেবা খুঁজুন, অথবা আপনার বিজ্ঞাপন দিন।</p>
+  <div class="search"><input id="searchInput" placeholder="কী খুঁজছেন? যেমন: মোবাইল, বাইসাইকেল..." oninput="render()"><button class="primary" onclick="render()">খুঁজুন</button></div>
+</div></section>
+<main class="wrap">
+  <div class="section-head"><h2>ক্যাটাগরি</h2></div>
+  <div class="categories" id="categories"></div>
+  <div class="section-head"><h2 id="listingTitle">সাম্প্রতিক বিজ্ঞাপন</h2><span class="hint" id="count"></span></div>
+  <div class="grid" id="listings"></div>
+</main>
+<footer><div class="wrap">© 2026 Kroy.com · অনলাইন কেনাবেচার সহজ ঠিকানা<br><span class="hint">এটি প্রাথমিক ডেমো সংস্করণ। বাস্তব ব্যবহারকারীর বিজ্ঞাপন সংরক্ষণ ও সবার কাছে দেখানোর জন্য সার্ভার/ডেটাবেস যুক্ত করতে হবে।</span></div></footer>
+
+<dialog id="adDialog">
+ <div class="modal-head"><strong>নতুন বিজ্ঞাপন পোস্ট করুন</strong><button class="close" onclick="document.getElementById('adDialog').close()">✕</button></div>
+ <form class="modal-body" id="adForm">
+  <label>বিজ্ঞাপনের শিরোনাম *</label><input name="title" required maxlength="80" placeholder="যেমন: Samsung Galaxy A সিরিজ">
+  <div class="row2"><div><label>ক্যাটাগরি *</label><select name="category" required id="adCategory"></select></div><div><label>দাম (টাকা) *</label><input name="price" type="number" min="0" required placeholder="যেমন: 12000"></div></div>
+  <label>বিবরণ *</label><textarea name="description" required placeholder="পণ্যের অবস্থা, বৈশিষ্ট্য বা সেবার বিবরণ লিখুন"></textarea>
+  <div class="row2"><div><label>আপনার নাম *</label><input name="seller" required></div><div><label>মোবাইল নম্বর *</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div></div>
+  <label>এলাকা *</label><input name="location" required placeholder="যেমন: ভৈরব, কিশোরগঞ্জ">
+  <label>পণ্যের ছবি</label><input name="image" type="file" accept="image/*">
+  <p class="hint">ডেমোতে বিজ্ঞাপন এই ব্রাউজার/ডিভাইসে সংরক্ষিত হবে। অনলাইনে সবার কাছে প্রকাশের ব্যবস্থা পরবর্তী ধাপে সার্ভার ও ডেটাবেস দিয়ে যুক্ত করব।</p>
+  <button class="primary" type="submit" style="width:100%;margin-top:12px">বিজ্ঞাপন প্রকাশ করুন</button>
+ </form>
+</dialog>
+<script>
+const cats=[["সব","🛍️"],["মোবাইল ও ট্যাব","📱"],["ইলেকট্রনিক্স","💻"],["গাড়ি ও যানবাহন","🚗"],["বাসা ও জমি","🏠"],["ফ্যাশন","👕"],["ঘর ও আসবাব","🛋️"],["চাকরি","💼"],["সেবা","🧰"],["অন্যান্য","📦"]];
+let active="সব";
+const starter=[
+ {title:"Samsung Galaxy A সিরিজ",category:"মোবাইল ও ট্যাব",price:12500,description:"ভালো কন্ডিশন, সবকিছু ঠিক আছে।",seller:"রহিম",phone:"01700000000",location:"ভৈরব, কিশোরগঞ্জ",symbol:"📱"},
+ {title:"স্টাডি টেবিল ও চেয়ার",category:"ঘর ও আসবাব",price:3500,description:"ব্যবহৃত, ভালো অবস্থায় আছে।",seller:"করিম",phone:"01800000000",location:"ভৈরব বাজার",symbol:"🪑"},
+ {title:"বাইক বিক্রি হবে",category:"গাড়ি ও যানবাহন",price:78000,description:"কাগজপত্র আপডেট, বিস্তারিত ফোনে।",seller:"সুমন",phone:"01900000000",location:"কুলিয়ারচর",symbol:"🏍️"},
+ {title:"দুই রুমের বাসা ভাড়া",category:"বাসা ও জমি",price:6000,description:"পরিবারের জন্য উপযোগী।",seller:"জাহিদ",phone:"01600000000",location:"ভৈরব",symbol:"🏠"}
+];
+let ads=JSON.parse(localStorage.getItem("bb_ads")||"null")||starter;
+function save(){localStorage.setItem("bb_ads",JSON.stringify(ads))}
+function drawCats(){
+ document.getElementById("categories").innerHTML=cats.map(([c,e])=>`<div class="cat ${active===c?'active':''}" onclick="setCat('${c}')"><span class="emoji">${e}</span>${c}</div>`).join("");
+ document.getElementById("adCategory").innerHTML=cats.filter(x=>x[0]!=="সব").map(x=>`<option>${x[0]}</option>`).join("");
+}
+function setCat(c){active=c;drawCats();render()}
+function render(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const list=ads.filter(a=>(active==="সব"||a.category===active)&&[a.title,a.category,a.description,a.location].join(" ").toLowerCase().includes(q));
+ document.getElementById("count").textContent=list.length+"টি বিজ্ঞাপন";
+ document.getElementById("listingTitle").textContent=active==="সব"?"সাম্প্রতিক বিজ্ঞাপন":active+" - বিজ্ঞাপন";
+ document.getElementById("listings").innerHTML=list.length?list.map(a=>`<article class="card"><div class="photo">${a.image?`<img src="${a.image}" alt="">`:a.symbol||"📦"}</div><div class="info"><div class="name">${esc(a.title)}</div><div class="price">৳ ${Number(a.price).toLocaleString("en-IN")}</div><div class="meta"><span>${esc(a.location)}</span><span>${esc(a.category)}</span></div><button class="outline" style="width:100%;margin-top:10px" onclick='showDetails(${JSON.stringify(a).replace(/'/g,"&#39;")})'>বিস্তারিত দেখুন</button></div></article>`).join(""):`<div class="empty">এই মুহূর্তে কোনো বিজ্ঞাপন পাওয়া যায়নি।<br>আপনি চাইলে প্রথম বিজ্ঞাপনটি পোস্ট করতে পারেন।</div>`;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openAd(){document.getElementById("adDialog").showModal()}
+function showDetails(a){alert(`${a.title}\nদাম: ৳${a.price}\nবিবরণ: ${a.description}\nবিক্রেতা: ${a.seller}\nএলাকা: ${a.location}\nফোন: ${a.phone}`)}
+document.getElementById("adForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f).entries());
+ const file=f.image.files[0];if(file){if(file.size>1200000){alert("ছবির সাইজ ১.২ MB-এর কম রাখুন।");return}d.image=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+ d.price=Number(d.price);ads.unshift(d);save();active="সব";drawCats();render();f.reset();document.getElementById("adDialog").close();alert("আপনার বিজ্ঞাপন এই ডিভাইসে যোগ হয়েছে।");
+});
+drawCats();render();
+</script>
+</body></html>
